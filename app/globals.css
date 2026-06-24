@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0718;
+  --bg-card: #13102a;
+  --bg-card2: #1a1640;
+  --violet: #6c47ff;
+  --violet-light: #8b6aff;
+  --cyan: #00d4ff;
+  --orange: #ff6b35;
+  --green: #00e599;
+  --text: #f0f0ff;
+  --text-muted: #8880aa;
+  --border: rgba(108, 71, 255, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Animated background grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(108, 71, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(108, 71, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glow effects */
+.glow-violet {
+  box-shadow: 0 0 30px rgba(108, 71, 255, 0.4), 0 0 60px rgba(108, 71, 255, 0.15);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.4);
+}
+
+/* Card styles */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.card-hover {
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--violet);
+  box-shadow: 0 8px 32px rgba(108, 71, 255, 0.25);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--violet), #4f35cc);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--violet-light), var(--violet));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover::before {
+  opacity: 1;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, var(--cyan), #0099bb);
+  color: #0a0718;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-cyan:hover {
+  filter: brightness(1.1);
+}
+.btn-cyan:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+/* Input */
+.input-field {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+.input-field:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(108, 71, 255, 0.2);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-violet {
+  background: rgba(108, 71, 255, 0.2);
+  color: var(--violet-light);
+  border: 1px solid rgba(108, 71, 255, 0.3);
+}
+.badge-cyan {
+  background: rgba(0, 212, 255, 0.15);
+  color: var(--cyan);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+.badge-orange {
+  background: rgba(255, 107, 53, 0.15);
+  color: var(--orange);
+  border: 1px solid rgba(255, 107, 53, 0.3);
+}
+.badge-green {
+  background: rgba(0, 229, 153, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(0, 229, 153, 0.3);
+}
+
+/* Quiz option buttons */
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card2);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--violet);
+  background: rgba(108, 71, 255, 0.1);
+}
+.option-btn.selected {
+  border-color: var(--violet);
+  background: rgba(108, 71, 255, 0.15);
+}
+.option-btn.correct {
+  border-color: var(--green);
+  background: rgba(0, 229, 153, 0.1);
+}
+.option-btn.wrong {
+  border-color: var(--orange);
+  background: rgba(255, 107, 53, 0.1);
+}
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-label {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(108, 71, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  color: var(--violet-light);
+}
+.correct .option-label {
+  background: rgba(0, 229, 153, 0.25);
+  color: var(--green);
+}
+.wrong .option-label {
+  background: rgba(255, 107, 53, 0.2);
+  color: var(--orange);
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: var(--bg-card2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Rank medals */
+.rank-1 { color: #ffd700; }
+.rank-2 { color: #c0c0c0; }
+.rank-3 { color: #cd7f32; }
+
+/* Score ring animation */
+@keyframes score-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.score-animate {
+  animation: score-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Fade in */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.4s ease forwards;
+}
+
+/* Spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* Pang burst */
+@keyframes pang {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.pang {
+  animation: pang 0.4s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 71, 255, 0.4);
+  border-radius: 99px;
+}
